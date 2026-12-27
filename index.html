@@ -70,6 +70,34 @@
 
         #pdfContainer {
             touch-action: pan-y;
+            overflow-y: scroll;
+            scrollbar-gutter: stable;
+        }
+
+        #pdfContainer::-webkit-scrollbar {
+            width: 16px;
+            height: 16px;
+        }
+
+        #pdfContainer::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+
+        #pdfContainer::-webkit-scrollbar-thumb {
+            background: #475569;
+            border: 3px solid #f1f5f9;
+            border-radius: 10px;
+            min-height: 40px;
+        }
+
+        #pdfContainer::-webkit-scrollbar-thumb:hover {
+            background: #1d4ed8;
+        }
+
+        @supports not selector(::-webkit-scrollbar) {
+            #pdfContainer {
+                scrollbar-color: #475569 #f1f5f9;
+            }
         }
 
         @media (max-width: 639px) {
