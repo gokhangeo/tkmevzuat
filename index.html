@@ -122,9 +122,88 @@
                 transform-origin: top center;
             }
         }
-    </style>
+    
+:root{--paper:white;--bg:#eef4fb;--line:#dae5f1;--ink:#132e50;--sub:#546c87;--accent:#155ec2;--ice:#e4efff;--glass:#ffffffdf}
+body.night{color-scheme:dark;--paper:#15243a;--bg:#0b1526;--line:#2b415d;--ink:#ebf4ff;--sub:#abc0dc;--accent:#93c5ff;--ice:#223e62;--glass:#14243af5}
+body#app{height:100dvh;color:var(--ink);background:var(--bg)}
+#sidebar{background:var(--paper);border-right:1px solid var(--line);box-shadow:6px 0 24px #17345108;min-height:0}
+@media(min-width:768px){#sidebar{width:clamp(310px,28vw,410px)}body.focus #sidebar{display:none}}
+#sidebar>div:first-child{background:linear-gradient(125deg,#0a2345,#133e70);box-shadow:none;padding:20px 16px 16px}
+#searchInput,#yearFilter{border:1px solid #ffffff30;background:#ffffff10}
+#yearFilter option{background:#132e50}
+#sidebar .kategori-tab{border-radius:7px;padding:8px 3px}
+#sidebar .kategori-tab.bg-blue-600{background:#ddecff;color:#103966;font-weight:700}
+#sidebar .kategori-tab svg{display:block;margin:0 auto 4px;width:16px;height:16px}
+#listFooter,#viewerState,#mainPanel,#docList{background:var(--bg);color:var(--sub);border-color:var(--line)}
+#docList{padding:12px}
+.tabs,.tools,.bar,.actions,.entry,.tile,.sectionTitle{display:flex;align-items:center}
+.tabs{padding:9px 10px;gap:4px;border-bottom:1px solid var(--line)}
+.tabs button,.tools button,.tools a,.bar button,.bar a,.icon,.actions button{display:inline-flex;align-items:center;justify-content:center;gap:5px;padding:8px;border-radius:9px;color:var(--sub);flex-shrink:0;font-size:12px;font-weight:600}
+.tabs button svg,.tools svg,.bar svg,.icon svg,.actions svg,.entry svg{width:17px;height:17px}
+.tabs button:hover,.tabs button.on,.icon:hover,.bar button:hover,.bar a:hover,.tools button:hover,.tools a:hover,.actions button:hover{background:var(--ice);color:var(--accent)}
+.tabs button{flex:1;padding:8px 4px}
+.entry,.tile{background:var(--paper);border:1px solid var(--line);border-radius:14px;text-align:left;color:var(--ink);box-shadow:0 2px 5px #10284903}
+.entry:hover,.tile:hover,.entry.current{border-color:#72aaf2;box-shadow:0 4px 16px #18407a0d}
+.entry.current{background:var(--ice)}
+.entry>button:first-child{display:flex;align-items:flex-start;gap:10px;flex:1;min-width:0;text-align:left;padding:14px 0 14px 12px}
+.entry strong{display:block;font-size:13px;font-weight:600;line-height:1.5;overflow-wrap:anywhere}
+.entry small,.tile small{display:block;color:var(--sub);font-size:11px;margin-top:5px}
+.entry .icon{margin:0 5px;align-self:flex-start;margin-top:8px}
+.starred svg{fill:#fbbf24;color:#d98c04}
+.stamp{display:grid;place-items:center;border-radius:11px;width:34px;height:34px;flex:none;background:var(--ice);color:var(--accent)}
+.stamp.Yönetmelik{color:#087868;background:#d6f5ed}
+.stamp.Talimat{color:#6d49ba;background:#eee8ff}
+#emptyState{background:var(--bg);overflow:auto;padding:clamp(20px,4vw,64px);color:var(--ink)}
+.home{max-width:1040px;margin:0 auto;width:100%}
+.hero{position:relative;isolation:isolate;overflow:hidden;background:linear-gradient(115deg,#0a2346,#194e86);border-radius:24px;color:white;padding:clamp(24px,4vw,54px);box-shadow:0 12px 32px #173d6a18}
+.hero svg{position:absolute;right:-3%;top:0;width:49%;height:100%;z-index:-1;opacity:.68}
+.hero h2{font-weight:650;letter-spacing:-.045em;font-size:clamp(28px,3vw,46px);line-height:1.12;margin:18px 0}
+.hero button,#scanForm button{background:#e4f2ff;color:#123b69;display:inline-flex;align-items:center;gap:8px;border-radius:11px;font-size:13px;font-weight:600;padding:12px 16px}
+.hero button svg{position:static;width:18px;height:18px;z-index:auto}
+.sectionTitle{justify-content:space-between;margin:28px 0 14px;font-weight:650;font-size:17px}
+#tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.tile{padding:18px;gap:12px;font-weight:600;font-size:14px}
+@media(max-width:1050px){.tile{flex-direction:column;align-items:start;padding:10px;font-size:12px}#tiles{gap:6px}.hero>svg{opacity:.3}}
+#recentList{display:grid;gap:8px}
+#viewerState{min-height:0;color:var(--ink)}
+.bar,.tools,#bottomBar{background:var(--glass);backdrop-filter:blur(16px);color:var(--ink);border-color:var(--line);gap:4px;flex-shrink:0}
+.bar{padding:7px 12px;border-bottom:1px solid var(--line)}
+#viewerTitle{min-width:0;flex:1;color:var(--ink);font-size:14px;font-weight:600}
+#pdfSearchBar{position:static;display:flex;min-height:52px;padding:6px 10px;box-shadow:none;border-radius:0;border-width:0 0 1px;overflow-x:auto}
+#pdfSearchInput,#scanTerm,#pageJump{background:var(--bg);color:var(--ink);border:1px solid var(--line)}
+#pdfSearchBtn{background:var(--ice);color:var(--accent)}
+#pdfZoomInfo,#pdfSearchInfo,#pdfPageInfo,#bottomBar button{color:var(--sub)}
+#pdfContainer{background:#cbd5e1;touch-action:pan-x pan-y}
+#pdfPages{width:max-content;min-width:100%}
+.night #pdfContainer{background:#07101c}
+.night .pdf-page-wrapper canvas{filter:invert(.9) hue-rotate(180deg)}
+#thumbs{position:absolute;left:0;top:0;bottom:0;z-index:19;overflow:auto;background:var(--glass);padding:12px;width:152px;box-shadow:4px 0 16px #1234}
+#thumbs button{display:block;width:100%;padding:6px;border:2px solid transparent;font-size:12px;border-radius:10px}
+#thumbs button:hover,#thumbs button.on{border-color:var(--accent);background:var(--ice)}
+#thumbs canvas{width:100%;background:white;margin-bottom:5px}
+#scanDialog{margin:auto;width:min(600px,95vw);background:var(--paper);color:var(--ink);padding:20px;border-radius:20px;max-height:85dvh}
+#scanDialog::backdrop{background:#041a38a3;backdrop-filter:blur(5px)}
+#scanForm{display:flex;gap:8px;margin:12px 0}
+#scanTerm{flex:1;min-width:0;padding:10px;border-radius:10px}
+#hits{max-height:45dvh;overflow:auto}
+#hits button{width:100%;display:block;text-align:left;border-top:1px solid var(--line);padding:12px 0;font-size:14px}
+#hits button:hover{color:var(--accent)}
+#scanStatus,#hits small{display:block;font-size:12px;color:var(--sub);margin:6px 0}
+@media(max-width:767px){#backBtn{display:flex}#collapse{display:none}.bar{padding:6px}.bar button,.bar a{padding:7px}#viewerTitle{font-size:12px}#pdfSearchBar{flex-wrap:wrap;justify-content:center;gap:1px;padding:4px;min-height:0}#pdfSearchForm>div{min-width:112px;max-width:none}#pdfSearchBar .divider{width:100%;height:0;margin:0}#pdfSearchBar button,#pdfSearchBar a{padding:7px}#pdfSearchBar input{font-size:16px}}
+@media(min-width:768px){#backBtn{display:none}}
+
+#addNewBtn.hidden{display:none}
+#viewerState:fullscreen{width:100vw;height:100dvh}
+#pdfSearchBar{max-width:100%;z-index:2}
+#thumbs[hidden],#stopScan[hidden]{display:none}
+#sidebar .actions .theme svg{width:18px;height:18px}
+#sidebar .actions{gap:4px}
+@media(max-width:767px){#sidebar>div:first-child{padding:12px}#sidebar>div:first-child>.mb-4{margin-bottom:10px}}
+
+#sidebar .actions .theme{color:white;background:#ffffff16}@media(max-width:767px){#homeBtn{display:none}}
+</style>
 </head>
-<body class="bg-slate-50 text-slate-800 h-screen w-full overflow-hidden flex relative">
+<body id="app" class="bg-slate-50 text-slate-800 h-screen w-full overflow-hidden flex relative">
 
     <!-- Genel Yükleme Ekranı -->
     <div id="globalLoader" class="hidden fixed inset-0 bg-slate-900/60 z-50 items-center justify-center backdrop-blur-sm">
@@ -152,19 +231,21 @@
                     </div>
                     <p class="text-[11px] text-blue-200 mt-1.5 font-medium opacity-80">© Gökhan ELGÜL tarafından tasarlanmıştır.</p>
                 </div>
+<div class="actions"><button  class="theme" title="Gece modu" aria-label="Gece modu"><i data-lucide="moon"></i></button>
                 <button id="addNewBtn" class="hidden p-2 bg-blue-600 hover:bg-blue-500 rounded-lg transition-colors text-white shrink-0 shadow-sm" title="Yeni Belge Yükle">
                     <i data-lucide="plus" class="w-5 h-5"></i>
                 </button>
+</div>
             </div>
 
             <div class="flex gap-2 mb-4">
                 <div class="relative flex-1">
-                    <input type="text" id="searchInput" placeholder="Ara..." class="w-full pl-9 pr-3 py-2.5 bg-blue-800/50 border border-blue-600 rounded-lg text-white placeholder-blue-300 focus:outline-none focus:ring-2 focus:ring-blue-400 focus:bg-blue-800 transition-colors text-sm">
+                    <input type="text" id="searchInput" placeholder="Belge adı veya no" class="w-full pl-9 pr-3 py-2.5 bg-blue-800/50 border border-blue-600 rounded-lg text-white placeholder-blue-300 focus:outline-none focus:ring-2 focus:ring-blue-400 focus:bg-blue-800 transition-colors text-sm">
                     <i data-lucide="search" class="absolute left-3 top-3 text-blue-300 w-4 h-4"></i>
                 </div>
                 <div class="relative w-24 shrink-0">
                     <select id="yearFilter" class="w-full h-full bg-blue-800/50 border border-blue-600 rounded-lg text-white text-sm pl-3 pr-8 focus:outline-none focus:ring-2 focus:ring-blue-400 focus:bg-blue-800 transition-colors cursor-pointer select-arrow-none">
-                        <option value="all">Tümü</option>
+                        <option value="all">Tüm yıllar</option>
                     </select>
                     <i data-lucide="chevron-down" class="absolute right-2 top-3 text-blue-300 w-4 h-4 pointer-events-none"></i>
                 </div>
@@ -178,6 +259,7 @@
                 <button onclick="kategoriDegistir('Talimat', this)" class="kategori-tab flex-1 text-[11px] py-1.5 rounded text-blue-200 hover:text-white hover:bg-blue-600/50 transition-all">Talimat</button>
             </div>
         </div>
+<nav class="tabs"><button data-view="all" class="on"><i data-lucide="library"></i> Kitaplık</button><button data-view="stars"><i data-lucide="star"></i> Favoriler</button><button data-view="recent"><i data-lucide="history"></i> Son</button><button  class="scan" title="Tüm PDF içeriklerinde ara" aria-label="Tüm PDF içeriklerinde ara"><i data-lucide="file-search"></i></button></nav>
 
         <div id="docList" class="flex-1 overflow-y-auto p-3 space-y-2">
             <div class="flex flex-col items-center justify-center py-10 text-blue-500">
@@ -193,38 +275,26 @@
     <!-- Sağ Görüntüleyici Alanı -->
     <div id="mainPanel" class="flex-1 hidden md:flex flex-col bg-slate-100 relative min-w-0">
         
-        <div id="emptyState" class="flex-1 flex flex-col items-center justify-center text-slate-400 p-8 text-center bg-slate-50/50">
-            <div class="w-24 h-24 bg-white rounded-2xl shadow-sm border border-slate-200 flex items-center justify-center mb-6">
-                <i data-lucide="file-text" class="text-blue-200 w-12 h-12"></i>
-            </div>
-            <h2 class="text-2xl font-bold text-slate-700 mb-2">Dokümanları Güvenle Açın</h2>
-            <p class="max-w-md text-slate-500 mb-6 px-4">Sol menüden incelemek istediğiniz mevzuatı seçerek görüntüleyebilirsiniz.</p>
-        </div>
-
+<div id="emptyState" class="flex-1">
+<div class="home">
+<div class="hero">
+<svg viewBox="0 0 400 340" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+<defs><pattern id="grid" width="30" height="30" patternUnits="userSpaceOnUse"><path d="M30 0H0V30" fill="none" stroke="#c8ebff" opacity=".2"/></pattern></defs>
+<rect width="400" height="340" fill="url(#grid)"/>
+<g transform="rotate(-19 200 170)" stroke="#a0d9ff" stroke-width="1.25" fill="none">
+<path opacity=".65" d="M90 -50V135L54 200V400M108 -40V140L72 205V400M90 135L-20 113M108 140H225V-50M225 140L326 179L390 -60M326 179L460 235M108 140L172 232L72 259M172 232L208 400M172 232L276 254L326 179M276 254L255 390M276 254L450 326M108 68H225M173 68V-20M225 55L348 95M293 78L269 157M72 310L189 288"/>
+<path d="M108 140H225L269 157L241 247L172 232Z" stroke="#c8f2ff" stroke-width="2" fill="#75cbff" fill-opacity=".34"/>
+<g fill="#ebfbff"><circle cx="108" cy="140" r="4"/><circle cx="225" cy="140" r="4"/><circle cx="269" cy="157" r="4"/><circle cx="241" cy="247" r="4"/><circle cx="172" cy="232" r="4"/></g></g></svg>
+<p style="font-size:11px;letter-spacing:.18em;color:#bfdeff;font-weight:600">TAPU VE KADASTRO</p>
+<h2>Mevzuat<br>Kütüphanesi</h2>
+<button class="scan"><i data-lucide="search"></i>Tüm PDF’lerde ara</button>
+</div>
+<h3 class="sectionTitle">Belge türleri</h3><div id="tiles"></div>
+<h3 class="sectionTitle" id="recentTitle"></h3><div id="recentList"></div>
+</div></div>
         <div id="viewerState" class="hidden flex-1 flex-col w-full h-full relative bg-slate-200">
-            <div class="absolute top-3 sm:top-4 left-1/2 -translate-x-1/2 z-30 flex items-center glass-panel border border-slate-200/60 rounded-xl p-1.5 gap-1.5 transition-all w-[96%] sm:w-auto max-w-full overflow-x-auto">
-                <button id="backBtn" class="md:hidden flex items-center justify-center p-1.5 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-lg shrink-0 transition-colors" title="Listeye Dön">
-                    <i data-lucide="arrow-left" class="w-5 h-5"></i>
-                </button>
-
-                <div class="hidden sm:flex items-center px-3 shrink-0 max-w-[200px] lg:max-w-[400px]">
-                    <i data-lucide="file-check" class="w-4 h-4 text-blue-600 mr-2 shrink-0"></i>
-                    <span id="viewerTitle" class="text-sm font-bold text-slate-700 truncate"></span>
-                </div>
-
-                <a id="mobileSearchBtn" target="_blank" class="flex items-center justify-center px-3 py-1.5 bg-blue-100 text-blue-700 hover:bg-blue-200 rounded-lg font-semibold text-xs transition-colors shrink-0 ml-1 gap-1" title="PDF'yi Ayrı Sayfada Aç">
-                    <i data-lucide="external-link" class="w-3.5 h-3.5"></i> Ayrı Aç
-                </a>
-
-                <div class="w-px h-5 bg-slate-300 mx-1 shrink-0"></div>
-
-                <a id="downloadBtn" target="_blank" class="flex items-center justify-center p-1.5 text-slate-600 hover:text-blue-600 hover:bg-blue-50 rounded-lg transition-colors shrink-0" title="PDF İndir">
-                    <i data-lucide="download" class="w-5 h-5"></i>
-                </a>
-            </div>
-
-            <div class="flex-1 flex flex-col w-full h-full pt-16 pb-0 px-0 sm:pt-20 sm:px-4 sm:pb-4 min-h-0">
-                <div id="pdfSearchBar" class="min-h-12 shrink-0 bg-white border-b border-slate-200 sm:rounded-t-xl flex items-center gap-1.5 px-2 sm:px-3 overflow-x-auto">
+<div class="bar"><button id="backBtn" class="" title="Listeye dön" aria-label="Listeye dön"><i data-lucide="arrow-left"></i></button><button id="collapse" class="" title="Listeyi aç veya kapat" aria-label="Listeyi aç veya kapat"><i data-lucide="panel-left"></i></button><button id="homeBtn" class="" title="Ana sayfa" aria-label="Ana sayfa"><i data-lucide="house"></i></button><span id="viewerTitle" class="truncate"></span><button  class="theme" title="Gece modu" aria-label="Gece modu"><i data-lucide="moon"></i></button><button id="preview" class="" title="Sayfa önizlemeleri" aria-label="Sayfa önizlemeleri"><i data-lucide="panels-top-left"></i></button><a id="mobileSearchBtn" target="_blank" rel="noopener" title="Ayrı aç"><i data-lucide="external-link"></i></a><button id="fullBtn" class="" title="Tam ekran" aria-label="Tam ekran"><i data-lucide="maximize"></i></button></div>
+<div class="flex-1 flex flex-col w-full min-h-0"><div id="pdfSearchBar" class="tools">
                     <form id="pdfSearchForm" class="contents">
                         <div class="relative flex-1 min-w-[150px] max-w-md">
                             <input id="pdfSearchInput" type="search" enterkeyhint="search" placeholder="PDF içinde ara..." class="w-full h-8 pl-8 pr-2 rounded-lg border border-slate-300 bg-slate-50 text-sm focus:outline-none focus:ring-2 focus:ring-blue-400 focus:border-blue-400">
@@ -239,7 +309,7 @@
                     <button id="pdfSearchNextBtn" class="p-1.5 rounded-lg text-slate-600 hover:bg-blue-50 hover:text-blue-600 disabled:opacity-30 disabled:cursor-not-allowed shrink-0" title="Sonraki Eşleşme">
                         <i data-lucide="chevron-down" class="w-4 h-4"></i>
                     </button>
-                    <div class="w-px h-5 bg-slate-300 mx-1 shrink-0"></div>
+                    <div class="divider w-px h-5 bg-slate-300 mx-1 shrink-0"></div>
                     <button id="pdfZoomOutBtn" class="p-1.5 rounded-lg text-slate-600 hover:bg-blue-50 hover:text-blue-600 shrink-0" title="Küçült">
                         <i data-lucide="zoom-out" class="w-4 h-4"></i>
                     </button>
@@ -250,6 +320,10 @@
                     <button id="pdfZoomInBtn" class="p-1.5 rounded-lg text-slate-600 hover:bg-blue-50 hover:text-blue-600 shrink-0" title="Büyüt">
                         <i data-lucide="zoom-in" class="w-4 h-4"></i>
                     </button>
+<button id="printBtn" class="" title="Yazdır" aria-label="Yazdır"><i data-lucide="printer"></i></button>
+                <a id="downloadBtn" target="_blank" class="flex items-center justify-center p-1.5 text-slate-600 hover:text-blue-600 hover:bg-blue-50 rounded-lg transition-colors shrink-0" title="PDF İndir">
+                    <i data-lucide="download" class="w-5 h-5"></i>
+                </a>
                 </div>
                 <div class="relative flex-1 min-h-0">
                 <div id="pdfContainer" class="relative w-full h-full min-h-0 overflow-auto bg-slate-300 shadow-lg">
@@ -259,15 +333,13 @@
                     <div id="pdfError" class="hidden absolute inset-0 z-10 flex-col items-center justify-center bg-white p-6 text-center">
                         <i data-lucide="file-warning" class="w-10 h-10 text-amber-500 mb-3"></i>
                         <p id="pdfErrorText" class="text-sm font-semibold text-slate-700"></p>
-                        <p class="text-xs text-slate-500 mt-2">Tam Ekran düğmesiyle PDF'yi ayrıca açabilirsiniz.</p>
+                        <p class="text-xs text-slate-500 mt-2">Belgeyi yeniden seçerek tekrar deneyin.</p>
                     </div>
                     <div id="pdfPages" class="min-h-full p-2 sm:p-4 flex flex-col items-center gap-3 sm:gap-4"></div>
                 </div>
-                <button id="mobileSearchFab" class="sm:hidden absolute bottom-3 right-3 z-20 w-11 h-11 rounded-full bg-blue-600 text-white shadow-lg flex items-center justify-center active:scale-95 transition-transform" title="PDF içinde ara">
-                    <i data-lucide="search" class="w-5 h-5"></i>
-                </button>
+<aside id="thumbs" hidden aria-label="Sayfalar"></aside>
                 </div>
-                <div class="h-12 shrink-0 bg-white border-t border-slate-200 sm:rounded-b-xl flex items-center justify-center gap-3 px-3">
+                <div id="bottomBar" class="h-12 shrink-0 bg-white border-t border-slate-200 sm:rounded-b-xl flex items-center justify-center gap-3 px-3">
                     <button id="pdfPrevBtn" class="p-1.5 rounded-lg text-slate-600 hover:bg-blue-50 hover:text-blue-600 disabled:opacity-30 disabled:cursor-not-allowed" title="Önceki Sayfa">
                         <i data-lucide="chevron-left" class="w-5 h-5"></i>
                     </button>
@@ -279,7 +351,8 @@
             </div>
         </div>
     </div>
-
+<iframe id="printFrame" title="Yazdırma" style="position:fixed;width:1px;height:1px;left:-10px;border:none"></iframe>
+<dialog id="scanDialog"><div class="sectionTitle" style="margin:0">Tüm PDF’lerde ara<button id="closeScan" class="icon" title="Kapat" aria-label="Kapat"><i data-lucide="x"></i></button></div><form id="scanForm"><input id="scanTerm" type="search" placeholder="Kelime veya ifade" required aria-label="Arama metni"><button>Ara</button></form><p id="scanStatus" role="status">Belgeler sırayla indirilip taranır. Büyük arşivlerde zaman ve internet kotası kullanır.</p><button hidden id="stopScan" class="text-sm py-2">Durdur</button><div id="hits"></div></dialog>
     <script>
         lucide.createIcons();
 
@@ -308,7 +381,6 @@
             pdfContainer: document.getElementById('pdfContainer'),
             pdfPages: document.getElementById('pdfPages'),
             pdfSearchBar: document.getElementById('pdfSearchBar'),
-            mobileSearchFab: document.getElementById('mobileSearchFab'),
             pdfLoading: document.getElementById('pdfLoading'),
             pdfError: document.getElementById('pdfError'),
             pdfErrorText: document.getElementById('pdfErrorText'),
@@ -467,6 +539,15 @@
         }
 
         function pdfDurumunuTemizle() {
+            loadId++;
+            openRequest?.abort();
+            thumbObserver?.disconnect();
+            byId('thumbs').hidden=true;
+            byId('thumbs').replaceChildren();
+            els.downloadBtn.removeAttribute('href');
+            els.mobileSearchBtn.removeAttribute('href');
+            els.pdfContainer.scrollTop=0;
+            aktifPdf?.destroy().catch(()=>{});
             pdfRenderSurumu++;
             aktifRenderGorevleri.forEach(gorev => gorev.cancel());
             aktifRenderGorevleri.clear();
@@ -498,8 +579,10 @@
             if (pdfMetinOnbellegi.has(sayfaNo)) {
                 return pdfMetinOnbellegi.get(sayfaNo);
             }
-            const sayfa = await aktifPdf.getPage(sayfaNo);
+            const sourcePdf=aktifPdf;
+            const sayfa = await sourcePdf.getPage(sayfaNo);
             const metin = await sayfa.getTextContent();
+            if(sourcePdf!==aktifPdf)return [];
             pdfMetinOnbellegi.set(sayfaNo, metin.items);
             return metin.items;
         }
@@ -636,6 +719,7 @@
 
                 if (buSurum !== pdfRenderSurumu) return;
                 const metinOgeleri = await sayfaMetniniAl(sayfaNo);
+                if(buSurum!==pdfRenderSurumu)return;
                 pdfSayfaBilgileri.set(sayfaNo, {
                     sayfa,
                     gorunum,
@@ -652,7 +736,7 @@
             els.pdfNextBtn.disabled = aktifSayfa >= aktifPdf.numPages;
             els.pdfZoomInfo.innerText = `${Math.round(pdfYaklastirma * 100)}%`;
 
-            if (aktifAramaSonucu >= 0) {
+            if (aktifAramaSonucu >= 0 && !kaydirilacakSayfa) {
                 requestAnimationFrame(aktifAramaSonucunaKaydir);
             } else if (kaydirilacakSayfa) {
                 requestAnimationFrame(() => sayfayaKaydir(kaydirilacakSayfa, 'auto'));
@@ -661,6 +745,7 @@
 
         async function pdfIcerigindeAra() {
             if (!aktifPdf || pdfAramaDevamEdiyor) return;
+            const searchTicket=loadId;
 
             const aranan = els.pdfSearchInput.value.trim().toLocaleLowerCase('tr-TR');
 
@@ -688,7 +773,8 @@
                 for (let sayfaNo = 1; sayfaNo <= aktifPdf.numPages; sayfaNo++) {
                     const metinOgeleri = await sayfaMetniniAl(sayfaNo);
 
-                    metinOgeleri.forEach(item => {
+                    if(searchTicket!==loadId)return;
+                metinOgeleri.forEach(item => {
                         const metin = String(item.str || '').toLocaleLowerCase('tr-TR');
                         let baslangic = 0;
 
@@ -729,8 +815,10 @@
             els.pdfPageInfo.innerText = `Sayfa ${aktifSayfa} / ${aktifPdf.numPages}`;
         }
 
-        async function pdfYukle(doc) {
+        async function pdfYukle(doc,page,term) {
             pdfDurumunuTemizle();
+            const ticket=loadId;
+            openRequest=new AbortController();
             els.pdfLoading.classList.remove('hidden');
             els.pdfLoading.classList.add('flex');
             els.pdfError.classList.add('hidden');
@@ -738,9 +826,10 @@
 
             try {
                 const response = await fetch(
-                    `${WEB_APP_URL}?action=pdf&id=${encodeURIComponent(doc.id)}`
+                    `${WEB_APP_URL}?action=pdf&id=${encodeURIComponent(doc.id)}`, {signal:openRequest.signal}
                 );
                 const data = await response.json();
+                if(ticket!==loadId)return;
                 if (!data.success) throw new Error(data.message || 'PDF alınamadı.');
 
                 const baytlar = base64BaytlaraCevir(data.base64);
@@ -755,16 +844,31 @@
                     throw new Error('PDF görüntüleyici yüklenemedi.');
                 }
 
-                aktifPdf = await pdfjsLib.getDocument({ data: baytlar }).promise;
-                aktifSayfa = 1;
-                await pdfSayfalariniGoster();
-            } catch (hata) {
+                const pdf=await pdfjsLib.getDocument({ data: baytlar }).promise;
+                if(ticket!==loadId){await pdf.destroy();return}
+                aktifPdf=pdf;
+                const target=Math.min(pdf.numPages,Math.max(1,page||historyList.find(h=>h.id===doc.id)?.page||1));
+                aktifSayfa=target;
+                await pdfSayfalariniGoster(target);
+                if(ticket!==loadId)return;
+                remember(target);
+                if(term){
+                    els.pdfSearchInput.value=term;
+                    await pdfIcerigindeAra();
+                    if(ticket!==loadId)return;
+                    const match=pdfAramaSonuclari.findIndex(item=>item.sayfa===target);
+                    if(match>=0)await aramaSonucunaGit(match);
+                    else requestAnimationFrame(()=>sayfayaKaydir(target,'auto'));
+                }
+            } catch(hata) {
+                if(ticket!==loadId)return;
                 els.pdfErrorText.innerText = hata && hata.message
                     ? hata.message
                     : 'PDF açılırken bir hata oluştu.';
                 els.pdfError.classList.remove('hidden');
                 els.pdfError.classList.add('flex');
             } finally {
+                if(ticket!==loadId)return;
                 els.pdfLoading.classList.add('hidden');
                 els.pdfLoading.classList.remove('flex');
             }
@@ -804,9 +908,9 @@
         }
 
         function yillariDoldur() {
-            const yillar = [...new Set(belgeler.map(d => d.yil))].filter(y => y !== 'Genel').sort((a, b) => b.localeCompare(a));
-            let html = '<option value="all">Tümü</option>';
-            yillar.forEach(y => html += `<option value="${y}">${y}</option>`);
+            const yillar = [...new Set(belgeler.map(d => d.yil))].filter(y => y !== 'Genel').sort((a, b) => String(b).localeCompare(String(a)));
+            let html = '<option value="all">Yıl</option>';
+            yillar.forEach(y => html += `<option value="${htmlGuvenliMetin(y)}">${htmlGuvenliMetin(y)}</option>`);
             if (belgeler.some(d => d.yil === 'Genel')) html += '<option value="Genel">Genel</option>';
             els.yearFilter.innerHTML = html;
         }
@@ -841,54 +945,194 @@
             );
         }
 
-        function listeyiGuncelle() {
-            const aranan = els.searchInput.value.toLocaleLowerCase('tr-TR');
-            const seciliYil = els.yearFilter.value;
-
-            const filtrelenmis = belgeler.filter(doc => {
-                const isimUyumu = doc.isim.toLocaleLowerCase('tr-TR').includes(aranan);
-                const yilUyumu = seciliYil === 'all' || doc.yil === seciliYil;
-                const kategoriUyumu = seciliKategori === 'all' || doc.tur === seciliKategori;
-                
-                return isimUyumu && yilUyumu && kategoriUyumu;
-            });
-
-            els.listFooter.innerText = `Toplam ${filtrelenmis.length} belge`;
-
-            if (filtrelenmis.length === 0) {
-                els.docList.innerHTML = `
-                    <div class="text-center py-12 text-slate-500">
-                        <i data-lucide="search" class="mx-auto mb-3 text-slate-300 w-8 h-8"></i>
-                        <p class="text-sm">Kayıt bulunamadı.</p>
-                    </div>`;
-            } else {
-                els.docList.innerHTML = filtrelenmis.map(doc => `
-                    <button onclick="belgeSec('${doc.id}')" class="w-full text-left p-3 rounded-xl border transition-all duration-200 group flex items-start gap-3 ${seciliBelgeId === doc.id ? 'bg-blue-50 border-blue-400 shadow-sm ring-1 ring-blue-400' : 'bg-white border-slate-200 hover:border-blue-300 hover:bg-slate-50'}">
-                        <div class="p-2 rounded-lg mt-0.5 shrink-0 ${seciliBelgeId === doc.id ? 'bg-blue-600 text-white' : 'bg-slate-100 text-slate-500 group-hover:bg-blue-100 group-hover:text-blue-600'}">
-                            <i data-lucide="${getTurIcon(doc.tur)}" class="w-5 h-5"></i>
-                        </div>
-                        <div class="flex-1 min-w-0">
-                            <h3 class="font-medium text-sm sm:text-[15px] leading-snug whitespace-normal overflow-wrap-anywhere ${seciliBelgeId === doc.id ? 'text-blue-800' : 'text-slate-700 group-hover:text-blue-700'}">${belgeBasliginiBicimlendir(doc.isim)}</h3>
-                            <div class="flex items-center gap-1.5 mt-2 flex-wrap">
-                                ${yeniBelgeMi(doc) ? `
-                                <span class="px-1.5 py-0.5 rounded bg-emerald-500 text-white flex items-center gap-1 text-[10px] font-bold tracking-wide shadow-sm">
-                                    <i data-lucide="sparkles" class="w-3 h-3"></i> Yeni
-                                </span>` : ''}
-                                <span class="px-1.5 py-0.5 rounded border border-blue-200 bg-blue-50 text-blue-700 flex items-center gap-1 text-[10px] font-bold tracking-wide">
-                                    ${doc.tur}
-                                </span>
-                                <span class="px-1.5 py-0.5 rounded border border-slate-200 bg-slate-100 text-slate-600 flex items-center gap-1 text-[11px] font-medium">
-                                    <i data-lucide="calendar" class="w-3 h-3 opacity-70"></i> ${doc.yil}
-                                </span>
-                            </div>
-                        </div>
-                    </button>
-                `).join('');
+const byId=id=>document.getElementById(id);
+const icon=name=>'<i data-lucide="'+name+'"></i>';
+function readPref(key,fallback){
+    try{return JSON.parse(localStorage.getItem('tkm.'+key))??fallback}catch{return fallback}
+}
+function writePref(key,value){
+    try{localStorage.setItem('tkm.'+key,JSON.stringify(value))}catch{}
+}
+const stars=new Set(readPref('stars',[]));
+let historyList=readPref('history',[]), view='all', loadId=0, thumbObserver, openRequest;
+function remember(page){
+    if(!seciliBelgeId || !aktifPdf)return;
+    historyList=[{id:seciliBelgeId,page},...historyList.filter(h=>h.id!==seciliBelgeId)].slice(0,100);
+    writePref('history',historyList);
+    byId('thumbs').querySelectorAll('button').forEach((b,i)=>b.classList.toggle('on',i+1===page));
+}
+function theme(night){
+    document.body.classList.toggle('night',night);
+    document.querySelectorAll('.theme').forEach(b=>{
+        b.innerHTML=icon(night?'sun':'moon');
+        b.title=night?'Açık tema':'Gece modu';
+        b.setAttribute('aria-label',b.title);
+    });
+    lucide.createIcons();
+}
+theme(readPref('night',false));
+document.querySelectorAll('.theme').forEach(b=>b.onclick=()=>{
+    theme(!document.body.classList.contains('night'));
+    writePref('night',document.body.classList.contains('night'));
+});
+const categories=['Genelge','Yönetmelik','Talimat'];
+const categoryButtons=[...document.querySelectorAll('.kategori-tab')];
+categoryButtons.forEach((btn,i)=>btn.insertAdjacentHTML('afterbegin',icon(i?getTurIcon(categories[i-1]):'layout-grid')));
+function switchView(next,category=0){
+    view=next;
+    els.searchInput.value='';
+    els.yearFilter.value='all';
+    kategoriDegistir(categories[category-1]||'all',categoryButtons[category]);
+    els.docList.scrollTop=0;
+}
+document.querySelectorAll('[data-view]').forEach(btn=>btn.onclick=()=>switchView(btn.dataset.view));
+function card(doc){
+    const node=document.createElement('div');
+    node.className='entry'+(seciliBelgeId===doc.id?' current':'');
+    const saved=historyList.find(h=>h.id===doc.id);
+    const star=stars.has(doc.id);
+    node.innerHTML='<button><span class="stamp '+doc.tur+'">'+icon(getTurIcon(doc.tur))+'</span><span class="min-w-0"><strong>'+belgeBasliginiBicimlendir(doc.isim)+'</strong><small>'+[doc.tur,htmlGuvenliMetin(doc.yil),saved?'Sayfa '+saved.page:'',yeniBelgeMi(doc)?'Yeni':''].filter(Boolean).join(' · ')+'</small></span></button><button title="'+(star?'Favorilerden çıkar':'Favorilere ekle')+'" class="icon '+(star?'starred':'')+'">'+icon('star')+'</button>';
+    node.firstElementChild.onclick=()=>belgeSec(doc.id);
+    node.lastElementChild.onclick=()=>{
+        if(star)stars.delete(doc.id);else stars.add(doc.id);
+        writePref('stars',[...stars]);listeyiGuncelle();
+    };
+    return node;
+}
+function listeyiGuncelle(){
+    const query=els.searchInput.value.trim().toLocaleLowerCase('tr-TR');
+    const recent=historyList.map(h=>belgeler.find(d=>d.id===h.id)).filter(Boolean);
+    const items=(view==='recent'?recent:belgeler).filter(d=>
+        (view!=='stars'||stars.has(d.id)) && d.isim.toLocaleLowerCase('tr-TR').includes(query) &&
+        (els.yearFilter.value==='all'||String(d.yil)===els.yearFilter.value) &&
+        (seciliKategori==='all'||d.tur===seciliKategori));
+    document.querySelectorAll('[data-view]').forEach(b=>b.classList.toggle('on',b.dataset.view===view));
+    els.docList.replaceChildren(...items.map(card));
+    if(!items.length)els.docList.innerHTML='<p class="text-center text-sm py-10">Bu seçimde belge yok.</p>';
+    els.listFooter.innerText=items.length+' / '+belgeler.length+' belge';
+    byId('tiles').replaceChildren(...categories.map((cat,i)=>{
+        const btn=document.createElement('button');
+        btn.className='tile';
+        btn.innerHTML='<span class="stamp '+cat+'">'+icon(getTurIcon(cat))+'</span><span>'+cat+'<small>'+belgeler.filter(d=>d.tur===cat).length+' belge</small></span>';
+        btn.onclick=()=>switchView('all',i+1);
+        return btn;
+    }));
+    byId('recentTitle').textContent=recent.length?'Kaldığınız yerden devam edin':'Son eklenenler';
+    const latest=[...belgeler].sort((a,b)=>(Date.parse(b.olusturulmaTarihi)||0)-(Date.parse(a.olusturulmaTarihi)||0));
+    byId('recentList').replaceChildren(...(recent.length?recent:latest).slice(0,5).map(card));
+    lucide.createIcons();
+}
+function refit(){
+    if(aktifPdf && els.pdfLoading.classList.contains('hidden'))pdfSayfalariniGoster(aktifSayfa);
+}
+byId('collapse').onclick=()=>{document.body.classList.toggle('focus');refit()};
+byId('homeBtn').onclick=()=>{
+    if(document.fullscreenElement)document.exitFullscreen();
+    document.body.classList.remove('focus');
+    seciliBelgeId=null;pdfDurumunuTemizle();
+    els.viewerState.classList.remove('flex');els.viewerState.classList.add('hidden');
+    els.emptyState.classList.remove('hidden');listeyiGuncelle();
+};
+byId('fullBtn').onclick=async()=>{
+    if(document.fullscreenElement)return document.exitFullscreen();
+    try{await els.viewerState.requestFullscreen()}catch{
+        document.body.classList.toggle('focus');refit();
+    }
+};
+document.addEventListener('fullscreenchange',()=>{byId('fullBtn').title=document.fullscreenElement?'Tam ekrandan çık':'Tam ekran';refit()});
+byId('printBtn').onclick=()=>{
+    if(!aktifPdfUrl)return;
+    const frame=byId('printFrame');
+    frame.onload=()=>{try{frame.contentWindow.focus();frame.contentWindow.print()}catch{els.mobileSearchBtn.click()}};
+    frame.src=aktifPdfUrl;
+};
+byId('preview').onclick=()=>{
+    const panel=byId('thumbs');
+    if(!aktifPdf||!els.pdfLoading.classList.contains('hidden'))return;
+    panel.hidden=!panel.hidden;
+    if(panel.hidden)return;
+    if(!panel.children.length){
+        thumbObserver=new IntersectionObserver(entries=>{
+            for(const entry of entries){
+                if(!entry.isIntersecting)continue;
+                const btn=entry.target;
+                thumbObserver.unobserve(btn);
+                const info=pdfSayfaBilgileri.get(Number(btn.dataset.page));
+                if(!info)continue;
+                const canvas=btn.firstElementChild;
+                canvas.width=220;canvas.height=Math.round(220*info.gorunum.height/info.gorunum.width);
+                canvas.getContext('2d').drawImage(info.sarmalayici.querySelector('canvas'),0,0,canvas.width,canvas.height);
             }
-            lucide.createIcons();
+        },{root:panel,rootMargin:'160px'});
+        for(let i=1;i<=aktifPdf.numPages;i++){
+            const b=document.createElement('button');
+            b.innerHTML='<canvas width="110" height="155"></canvas>'+i;
+            b.dataset.page=i;b.classList.toggle('on',i===aktifSayfa);
+            b.onclick=()=>{panel.hidden=true;sayfayaKaydir(i,'auto')};
+            panel.append(b);thumbObserver.observe(b);
         }
+    }
+    panel.children[aktifSayfa-1]?.scrollIntoView({block:'center'});
+};
+const dialog=byId('scanDialog'),statusLine=byId('scanStatus'),hits=byId('hits');
+let scan;
+document.querySelectorAll('.scan').forEach(b=>b.onclick=()=>{dialog.showModal();byId('scanTerm').focus()});
+byId('closeScan').onclick=()=>dialog.close();
+function stopScan(){
+    if(scan){scan.abort();scan=null;statusLine.textContent+=' · Durduruldu'}
+    byId('stopScan').hidden=true;
+}
+dialog.onclose=stopScan;
+byId('stopScan').onclick=stopScan;
+const normalizeText=text=>text.toLocaleLowerCase('tr-TR').replace(/\s+/g,' ').trim();
+byId('scanForm').onsubmit=async event=>{
+    event.preventDefault();
+    const term=normalizeText(byId('scanTerm').value);
+    if(!term)return;
+    stopScan();hits.replaceChildren();
+    if(!belgeler.length){statusLine.textContent='Belge listesi henüz hazır değil.';return}
+    const run=scan=new AbortController(),queue=[...belgeler];
+    let count=0,failed=0,empty=0;
+    byId('stopScan').hidden=false;
+    function progress(){
+        statusLine.textContent=count+' / '+queue.length+' tarandı · '+hits.children.length+' belge bulundu'+(failed?' · '+failed+' açılamadı':'')+(empty?' · '+empty+' metinsiz':'');
+    }
+    progress();
+    for(const doc of queue){
+        if(run.signal.aborted)return;
+        let pdf;
+        try{
+            const response=await fetch(WEB_APP_URL+'?action=pdf&id='+encodeURIComponent(doc.id),{signal:run.signal});
+            const data=await response.json();
+            if(!data.success)throw Error();
+            pdf=await pdfjsLib.getDocument({data:base64BaytlaraCevir(data.base64)}).promise;
+            let readable=false;
+            for(let i=1;i<=pdf.numPages;i++){
+                if(run.signal.aborted)return;
+                const page=await pdf.getPage(i);
+                const content=await page.getTextContent();
+                const line=normalizeText(content.items.map(x=>x.str).join(' '));
+                if(line)readable=true;
+                const pos=line.indexOf(term);
+                if(pos<0)continue;
+                if(run.signal.aborted)return;
+                const b=document.createElement('button');
+                b.textContent=doc.isim;
+                const info=document.createElement('small');
+                info.textContent='Sayfa '+i+' · …'+line.slice(Math.max(0,pos-38),pos+term.length+60)+'…';
+                b.append(info);hits.append(b);
+                b.onclick=()=>{dialog.close();belgeSec(doc.id,i,term)};
+                break;
+            }
+            if(!readable)empty++;
+        }catch{failed++}finally{if(pdf)await pdf.destroy().catch(()=>{})}
+        if(run.signal.aborted)return;
+        count++;progress();
+    }
+    if(scan===run){scan=null;byId('stopScan').hidden=true;statusLine.textContent+=' · Tamamlandı'}
+};
 
-        window.belgeSec = async function(id) {
+        window.belgeSec = async function(id,page,term) {
             seciliBelgeId = id;
             const doc = belgeler.find(d => d.id === id);
             if (!doc) return;
@@ -906,7 +1150,7 @@
             
             els.viewerTitle.innerText = doc.isim;
             
-            await pdfYukle(doc);
+            await pdfYukle(doc,page,term);
         };
 
         els.pdfPrevBtn.addEventListener('click', async () => {
@@ -933,13 +1177,6 @@
         });
         els.pdfSearchNextBtn.addEventListener('click', () => {
             aramaSonucunaGit(aktifAramaSonucu + 1);
-        });
-
-        els.mobileSearchFab.addEventListener('click', () => {
-            const acik = els.pdfSearchBar.classList.toggle('mobile-search-open');
-            if (acik) {
-                els.pdfSearchInput.focus({ preventScroll: true });
-            }
         });
 
         function ikiParmakMesafesi(touches) {
@@ -1019,6 +1256,7 @@
             pdfKaydirmaBekliyor = true;
             requestAnimationFrame(() => {
                 pdfKaydirmaBekliyor = false;
+                if(!aktifPdf)return;
                 const kapsayiciUst = els.pdfContainer.getBoundingClientRect().top;
                 let enYakinSayfa = aktifSayfa;
                 let enKucukFark = Infinity;
@@ -1033,6 +1271,7 @@
 
                 if (enYakinSayfa !== aktifSayfa) {
                     aktifSayfa = enYakinSayfa;
+                    remember(aktifSayfa);
                     els.pdfPageInfo.innerText = `Sayfa ${aktifSayfa} / ${aktifPdf.numPages}`;
                     els.pdfPrevBtn.disabled = aktifSayfa <= 1;
                     els.pdfNextBtn.disabled = aktifSayfa >= aktifPdf.numPages;
@@ -1054,7 +1293,7 @@
         window.addEventListener('resize', () => {
             clearTimeout(yenidenBoyutlandirmaZamani);
             yenidenBoyutlandirmaZamani = setTimeout(() => {
-                if (aktifPdf) pdfSayfalariniGoster(aktifSayfa);
+                refit();
             }, 250);
         });
 
